@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Clipr</title>
+    <link rel="stylesheet" href="../ui/tokens.css" />
+    <link rel="stylesheet" href="popup.css" />
+    <link rel="stylesheet" href="rows.css" />
+    <link rel="stylesheet" href="sheet.css" />
+    <link rel="stylesheet" href="overlays.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body class="popup">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" id="brand-mark"></span>
+        <span class="brand-name">Clipr</span>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-button" id="menu-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="More options" title="More options"></button>
+        <button type="button" class="icon-button" id="open-settings" aria-label="Settings" title="Settings"></button>
+      </div>
+      <div class="menu" id="menu" role="menu" hidden></div>
+    </header>
+
+    <div class="search">
+      <span class="search-icon" id="search-icon"></span>
+      <input
+        id="search"
+        type="search"
+        placeholder="Search your clipboard"
+        autocomplete="off"
+        spellcheck="false"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="list"
+        aria-autocomplete="list"
+        aria-label="Search your clipboard"
+      />
+      <kbd class="search-hint" id="search-hint">/</kbd>
+    </div>
+
+    <nav class="filters" id="filters" aria-label="Filter by type"></nav>
+
+    <div class="banner" id="banner" hidden></div>
+
+    <main class="scroller" id="scroller">
+      <div class="list" id="list" role="listbox" aria-label="Clipboard history"></div>
+      <div class="empty" id="empty" hidden></div>
+    </main>
+
+    <footer class="hints" id="hints"></footer>
+
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Item preview" hidden></section>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+  </body>
+</html>

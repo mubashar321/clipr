@@ -1,0 +1,275 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.row + .row {
+  margin-top: 1px;
+}
+
+.row.is-selected {
+  background: var(--accent-wash);
+}
+
+.row.is-selected::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.row.is-entering {
+  animation: row-in 0.34s var(--ease);
+}
+
+.tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.row.is-selected .tile {
+  border-color: var(--rose-100);
+  background: var(--surface);
+}
+
+.tile-code { color: #4f5ba6; }
+.tile-email { color: #1f8a8a; }
+.tile-text { color: var(--accent); }
+
+:root[data-theme="dark"] .tile-code { color: #9aa6ea; }
+:root[data-theme="dark"] .tile-email { color: #5cc8c6; }
+
+.tile-favicon img {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.tile-thumb {
+  width: 52px;
+  border: 0;
+  background:
+    repeating-conic-gradient(var(--border) 0 25%, var(--surface) 0 50%) 0 0 / 10px 10px;
+}
+
+.tile-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile-swatch {
+  padding: 5px;
+}
+
+.swatch {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.content {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.content.mono {
+  font-family: var(--mono);
+  font-size: 12.25px;
+  font-weight: 500;
+  white-space: pre;
+  -webkit-line-clamp: 2;
+}
+
+.content-link {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.url-host {
+  font-weight: 700;
+}
+
+.url-path {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.content-sub {
+  color: var(--faint);
+  font-weight: 600;
+}
+
+.meta {
+  display: flex;
+  gap: 0;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--faint);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.meta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta span + span::before {
+  content: "·";
+  margin: 0 6px;
+}
+
+.meta span:first-child {
+  color: var(--muted);
+}
+
+.side {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-width: 34px;
+  justify-content: flex-end;
+}
+
+.pin-badge {
+  color: var(--accent);
+}
+
+.shortcut {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.row.is-selected .shortcut {
+  opacity: 1;
+}
+
+.row-actions {
+  display: none;
+  gap: 2px;
+}
+
+.row:hover .row-actions {
+  display: flex;
+}
+
+.row:hover .shortcut,
+.row:hover .pin-badge {
+  display: none;
+}
+
+.row-action {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  transition: background 0.12s, color 0.12s;
+}
+
+.row-action:hover {
+  background: var(--surface);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.row-action[data-action="delete"]:hover {
+  color: var(--danger);
+}
+
+.row.is-pinned .row-action[data-action="pin"] {
+  color: var(--accent);
+}
+
+.copied {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.98);
+  transition: opacity 0.16s, transform 0.2s var(--ease);
+}
+
+.row.is-copied .copied {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.row.is-copied .copied .icon {
+  animation: tick 0.35s var(--ease);
+}
+
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes tick {
+  from { opacity: 0; transform: scale(0.4) rotate(-20deg); }
+}
+
+@media (forced-colors: active) {
+  .row.is-selected {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .row.is-selected::before,
+  .swatch,
+  .color-hero {
+    forced-color-adjust: none;
+  }
+
+  .chip.is-active {
+    border: 2px solid Highlight;
+  }
+}
