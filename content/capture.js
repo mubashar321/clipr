@@ -27,7 +27,8 @@
 
   function fieldSelection(element) {
     const isField =
-      element instanceof HTMLTextAreaElement || (element instanceof HTMLInputElement && TEXT_INPUT_TYPES.has(element.type));
+      element instanceof HTMLTextAreaElement ||
+      (element instanceof HTMLInputElement && (TEXT_INPUT_TYPES.has(element.type) || element.type === "password"));
     if (!isField) return null;
     const { selectionStart: start, selectionEnd: end } = element;
     return start != null && end != null && end > start ? element.value.slice(start, end) : null;
@@ -35,23 +36,25 @@
 
   function currentSelection() {
     const element = deepActiveElement();
-    if (isSecretField(element)) return { blocked: true, text: "" };
+    const secretField = isSecretField(element);
     const inField = fieldSelection(element);
-    if (inField != null) return { blocked: false, text: inField };
-    return { blocked: false, text: String(globalThis.getSelection?.() ?? "") };
+    if (inField != null) return { secretField, text: inField };
+    return { secretField, text: String(globalThis.getSelection?.() ?? "") };
   }
 
   function flush() {
     const entry = pending;
     pending = null;
-    if (!entry || entry.cancelled) return;
-    if (entry.blocked) return;
-    if (entry.text.trim()) send({ text: entry.text });
+    if (!entry || entry.cancelled || entry.sent) return;
+    if (entry.text.trim()) send({ text: entry.text, secretField: entry.secretField });
   }
 
   function onCopyStart() {
     pending = currentSelection();
-    if (pending.blocked) send({}, "clipr:secret-copy");
+    if (pending.secretField) {
+      send({ text: pending.text, secretField: true });
+      pending.sent = true;
+    }
     setTimeout(flush, 0);
   }
 
@@ -77,7 +80,7 @@
   chrome.runtime.onMessage.addListener((message, _sender, reply) => {
     if (message?.type !== "clipr:selection") return false;
     const selection = currentSelection();
-    reply({ text: selection.blocked ? "" : selection.text });
+    reply({ text: selection.text });
     return false;
   });
 })();

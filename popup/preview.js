@@ -2,11 +2,14 @@ import { readImage } from "../store/history.js";
 import { fullDate } from "../lib/time.js";
 import { faviconUrl, formatBytes, h } from "../ui/dom.js";
 import { icon } from "../ui/icons.js";
+import { SECRET_LABEL } from "../lib/mask.js";
 import { colorFormats } from "./color-formats.js";
+import { secretView } from "./secret-view.js";
 
 const KIND_TITLE = { text: "Text", link: "Link", code: "Code", color: "Colour", email: "Email", image: "Image" };
 
 function stats(item) {
+  if (item.kind === "secret") return "Hidden · copy to use it";
   if (item.kind === "image") return `${item.width} × ${item.height}${item.bytes ? ` · ${formatBytes(item.bytes)}` : ""}`;
   const words = item.text.trim().split(/\s+/).filter(Boolean).length;
   const lines = item.text.split("\n").length;
@@ -32,6 +35,7 @@ function sourceLink(source) {
 }
 
 async function body(item, onCopyText) {
+  if (item.kind === "secret") return secretView(item);
   if (item.kind === "image") {
     const image = await readImage(item.id);
     return h("div", { className: "preview-media" }, h("img", { src: image ?? item.thumb, alt: item.text || "Copied image" }));
@@ -62,7 +66,7 @@ export function createPreview(sheet, { onClose, actions, onCopyText }) {
       "div",
       { className: "sheet-header" },
       iconButton("Back", "back", onClose),
-      h("div", { className: "sheet-title" }, h("strong", {}, KIND_TITLE[item.kind] ?? "Text"), h("span", {}, stats(item))),
+      h("div", { className: "sheet-title" }, h("strong", {}, item.kind === "secret" ? (SECRET_LABEL[item.secret] ?? "Password") : (KIND_TITLE[item.kind] ?? "Text")), h("span", {}, stats(item))),
       item.kind === "link" ? iconButton("Open link", "external", () => chrome.tabs.create({ url: item.url })) : null,
       iconButton(item.pinned ? "Unpin" : "Pin", item.pinned ? "pinned" : "pin", () => actions.togglePin(item), item.pinned ? "is-active" : ""),
       iconButton("Delete", "trash", () => {

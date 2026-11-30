@@ -1,3 +1,4 @@
+import { maskSecret, SECRET_LABEL } from "../lib/mask.js";
 import { relativeTime } from "../lib/time.js";
 import { faviconUrl, formatBytes, h, highlighted, MOD_LABEL, snippet } from "../ui/dom.js";
 import { icon, KIND_ICON } from "../ui/icons.js";
@@ -32,7 +33,12 @@ function prettyLink(item) {
   }
 }
 
+function kindLabel(item) {
+  return item.kind === "secret" ? (SECRET_LABEL[item.secret] ?? "Password") : (KIND_LABEL[item.kind] ?? "Text");
+}
+
 function content(item, ranges) {
+  if (item.kind === "secret") return h("div", { className: "content mono content-secret" }, maskSecret(item.text, item.secret));
   if (item.kind === "image") {
     const name = item.text?.trim() || item.source?.title || "Screenshot";
     return h("div", { className: "content" }, name, h("span", { className: "content-sub" }, ` · ${item.width} × ${item.height}`));
@@ -45,7 +51,7 @@ function content(item, ranges) {
 
 function meta(item, now) {
   const where = item.source?.host ?? ORIGIN_LABEL[item.origin] ?? "Saved";
-  const parts = [KIND_LABEL[item.kind] ?? "Text", where];
+  const parts = [kindLabel(item), where];
   if (item.kind === "image" && item.bytes) parts.push(formatBytes(item.bytes));
   parts.push(relativeTime(item.createdAt, now));
   return h("div", { className: "meta" }, ...parts.map((part) => h("span", {}, part)));
@@ -64,7 +70,8 @@ export function fillRow(element, entry, { index, selected, now }) {
   const { item, ranges } = entry;
   element.className = `row kind-${item.kind}${item.pinned ? " is-pinned" : ""}${selected ? " is-selected" : ""}`;
   element.setAttribute("aria-selected", String(selected));
-  element.setAttribute("aria-label", `${KIND_LABEL[item.kind] ?? "Text"}: ${(item.text || "Image").slice(0, 120)}`);
+  const spoken = item.kind === "secret" ? "hidden" : (item.text || "Image").slice(0, 120);
+  element.setAttribute("aria-label", `${kindLabel(item)}: ${spoken}`);
   const shortcut = index < 9 ? h("kbd", { className: "shortcut" }, `${MOD_LABEL === "⌘" ? "⌘" : "Ctrl+"}${index + 1}`) : null;
   element.replaceChildren(
     tile(item),

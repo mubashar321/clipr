@@ -18,7 +18,11 @@ function fromExtensionPage(sender) {
 
 async function onPageCopy(payload, sender) {
   if (typeof payload?.text === "string") rememberPageCopy(payload.text);
-  const result = await capture({ text: payload?.text, image: payload?.image, origin: "copy" }, sender);
+  if (payload?.secretField && (await readSettings()).skipSecrets) {
+    suppressWatch();
+    return { saved: false, reason: "secret-field" };
+  }
+  const result = await capture({ text: payload?.text, image: payload?.image, secretField: Boolean(payload?.secretField), origin: "copy" }, sender);
   if (result.added) flashBadge("ok");
   return result;
 }
@@ -63,9 +67,7 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
     ? handleExtensionMessage(message)
     : message.type === "clipr:copied"
       ? onPageCopy(message.payload, sender)
-      : message.type === "clipr:secret-copy"
-        ? Promise.resolve(suppressWatch())
-        : null;
+      : null;
   if (!task) return false;
   task.then(
     (value) => reply({ ok: true, value }),

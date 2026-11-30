@@ -1,5 +1,5 @@
 {
-  "appName": { "message": "Clipr by TribeAWL — Clipboard History & Quick Paste" },
+  "appName": { "message": "Clipr" },
   "appDescription": { "message": "Everything you copy, saved and searchable. Pin favourites, find anything in a keystroke. Private: it never leaves your device." },
   "actionTitle": { "message": "Clipr — your clipboard history" },
   "commandOpen": { "message": "Open Clipr" }

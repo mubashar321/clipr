@@ -3,7 +3,7 @@ import { icon, LOGO } from "../ui/icons.js";
 import { pauseLabel } from "./menu.js";
 import { FILTERS } from "./view.js";
 
-const EMPTY_ART = `<svg viewBox="0 0 160 120" aria-hidden="true"><rect x="30" y="34" width="100" height="62" rx="14" class="art-back"/><rect x="22" y="24" width="100" height="62" rx="14" class="art-mid"/><rect x="14" y="14" width="100" height="62" rx="14" class="art-front"/><rect x="28" y="32" width="52" height="7" rx="3.5" class="art-line"/><rect x="28" y="46" width="72" height="7" rx="3.5" class="art-line-soft"/><rect x="28" y="60" width="38" height="7" rx="3.5" class="art-line-soft"/><circle cx="128" cy="92" r="16" class="art-badge"/><path d="m121 92 5 5 9-10" class="art-check"/></svg>`;
+const EMPTY_ART = `<svg viewBox="0 0 160 120" aria-hidden="true"><circle cx="80" cy="60" r="52" class="art-halo"/><g transform="translate(46 22) scale(3.1)"><path class="art-back" d="m20.5 13.47-1.5 4.51c-1.25 3.76-3.25 4.76-7.01 3.51l-4.51-1.5c-2.27-.75-3.53-1.79-3.89-3.31.76.54 1.8.9 3.15 1.11l4.69.74c3.91.61 5.72-.71 6.34-4.62l.73-4.69c.12-.77.17-1.46.13-2.07 2.39 1.27 2.91 3.19 1.87 6.32Z"/><path class="art-front" d="M13.89 2.88 9.2 2.14C5.29 1.53 3.48 2.85 2.86 6.76l-.74 4.69c-.4 2.56.02 4.22 1.47 5.23.76.54 1.8.9 3.15 1.11l4.69.74c3.91.61 5.72-.71 6.34-4.62l.73-4.69c.12-.77.17-1.46.13-2.07-.13-2.5-1.6-3.78-4.74-4.27Z"/><circle cx="8.24" cy="7.24" r="2.11" class="art-dot"/></g><path class="art-spark" d="M128 22l2.2 5.8L136 30l-5.8 2.2L128 38l-2.2-5.8L120 30l5.8-2.2Z"/><path class="art-spark art-spark-soft" d="M30 84l1.4 3.6L35 89l-3.6 1.4L30 94l-1.4-3.6L25 89l3.6-1.4Z"/></svg>`;
 
 export function paintStatic() {
   document.getElementById("brand-mark").innerHTML = LOGO;

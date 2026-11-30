@@ -1,6 +1,6 @@
 import { classifyText, textSignature } from "../lib/classify.js";
 import { prepareImage } from "../lib/image.js";
-import { looksSensitive } from "../lib/sensitive.js";
+import { secretType } from "../lib/sensitive.js";
 import { addItem } from "../store/history.js";
 import { isIgnoredHost, isPaused, readSettings } from "../store/settings.js";
 import { watchSuppressed } from "./focused-tab.js";
@@ -50,6 +50,8 @@ async function buildEntry(payload) {
   }
   const raw = typeof payload.text === "string" ? payload.text : "";
   if (!raw.trim() || raw.length > MAX_TEXT) return null;
+  const secret = secretType(raw) ?? (payload.secretField ? "password" : null);
+  if (secret) return { kind: "secret", secret, text: raw.trim(), sig: textSignature("secret", raw) };
   const classified = classifyText(raw);
   return { ...classified, sig: textSignature(classified.kind, classified.text) };
 }
@@ -61,7 +63,8 @@ export async function capture(payload, sender) {
   const settings = await readSettings();
   if (origin === "watch" && watchSuppressed(payload)) return { saved: false, reason: "suppressed" };
   if (!allowed(settings, origin, sender)) return { saved: false, reason: "off" };
-  if (origin !== "menu" && settings.skipSecrets && typeof payload.text === "string" && looksSensitive(payload.text)) {
+  const sensitive = typeof payload.text === "string" && (payload.secretField || secretType(payload.text) !== null);
+  if (origin !== "menu" && settings.skipSecrets && sensitive) {
     return { saved: false, reason: "sensitive" };
   }
   const entry = await buildEntry(payload);

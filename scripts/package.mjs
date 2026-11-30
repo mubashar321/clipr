@@ -6,7 +6,7 @@ import { zip } from "./zip.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const EXCLUDED_DIRS = new Set(["tests", "scripts", "dist", "node_modules", "store-assets"]);
-const EXCLUDED_FILES = new Set(["package.json", "package-lock.json", "eslint.config.js", "icons/icon.svg", "README.md"]);
+const EXCLUDED_FILES = new Set(["package.json", "package-lock.json", "eslint.config.js", "icons/icon.svg", "icons/clipboard.svg", "README.md"]);
 
 function* walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {

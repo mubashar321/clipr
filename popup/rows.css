@@ -14,8 +14,13 @@
   margin-top: 1px;
 }
 
+.row:hover {
+  background: var(--surface-2);
+}
+
 .row.is-selected {
   background: var(--accent-wash);
+  box-shadow: inset 0 0 0 1px var(--accent-soft);
 }
 
 .row.is-selected::before {
@@ -46,17 +51,16 @@
   color: var(--muted);
 }
 
-.row.is-selected .tile {
-  border-color: var(--rose-100);
+.row.is-selected .tile-swatch,
+.row.is-selected .tile-favicon {
   background: var(--surface);
 }
 
-.tile-code { color: #4f5ba6; }
-.tile-email { color: #1f8a8a; }
-.tile-text { color: var(--accent); }
-
-:root[data-theme="dark"] .tile-code { color: #9aa6ea; }
-:root[data-theme="dark"] .tile-email { color: #5cc8c6; }
+.tile-text { border-color: transparent; background: var(--tint-text); color: var(--tint-text-ink); }
+.tile-code { border-color: transparent; background: var(--tint-code); color: var(--tint-code-ink); }
+.tile-email { border-color: transparent; background: var(--tint-email); color: var(--tint-email-ink); }
+.tile-secret { border-color: transparent; background: var(--tint-secret); color: var(--tint-secret-ink); }
+.tile-favicon { border-color: transparent; background: var(--tint-link); color: var(--tint-link-ink); }
 
 .tile-favicon img {
   width: 20px;
@@ -119,6 +123,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.content-secret {
+  letter-spacing: 0.08em;
 }
 
 .url-host {
@@ -231,7 +239,7 @@
   gap: 6px;
   border-radius: 12px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 13px;
   font-weight: 800;
   opacity: 0;

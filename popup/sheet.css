@@ -200,3 +200,62 @@
 .sheet-footer .primary-button {
   width: 100%;
 }
+
+.preview-secret {
+  display: grid;
+  gap: 10px;
+}
+
+.secret-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--tint-secret);
+}
+
+.secret-lock {
+  color: var(--tint-secret-ink);
+}
+
+.secret-value {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  user-select: none;
+}
+
+.secret-value.is-revealed {
+  letter-spacing: 0.02em;
+  user-select: text;
+}
+
+.secret-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.secret-toggle:hover {
+  border-color: var(--tint-secret-ink);
+}
+
+.secret-note {
+  margin: 0;
+  color: var(--faint);
+  font-size: 12px;
+}

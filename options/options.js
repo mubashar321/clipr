@@ -44,7 +44,7 @@ function privacyCard(settings) {
     title: "Privacy",
     subtitle: "Everything stays on this device. Nothing is ever sent to TribeAWL or anyone else.",
     children: [
-      toggle(settings, "skipSecrets", "Skip passwords, card numbers and keys", "Password fields are always skipped. This also skips copied text that looks like a password, card number or API key."),
+      toggle(settings, "skipSecrets", "Skip passwords, card numbers and keys", "Skips anything copied from a password field, and text that looks like a password, card number or API key. Turn off to save them hidden, like $Tri••••••, and copy them with one click."),
       settingRow({ title: "Ignored sites", description: "Copies on these sites are never saved. Subdomains are included.", control: null }),
       ignoredSites(settings),
     ],

@@ -9,6 +9,7 @@ export const FILTERS = [
   { id: "image", label: "Images", test: (item) => item.kind === "image" },
   { id: "code", label: "Code", test: (item) => item.kind === "code" },
   { id: "color", label: "Colours", test: (item) => item.kind === "color" },
+  { id: "secret", label: "Passwords", test: (item) => item.kind === "secret" },
 ];
 
 export function filterCounts(items) {

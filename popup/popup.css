@@ -16,6 +16,7 @@ body.popup.is-ready {
 
 .topbar {
   position: relative;
+  background: var(--hero);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -145,8 +146,9 @@ body.popup.is-ready {
 
 .chip.is-active {
   border-color: transparent;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 4px 12px -4px var(--accent-ring);
 }
 
 .chip-count {
@@ -183,7 +185,7 @@ body.popup.is-ready {
   border: 0;
   border-radius: 7px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 12px;
   font-weight: 800;
 }

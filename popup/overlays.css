@@ -67,13 +67,12 @@
   height: 112px;
 }
 
-.art-back { fill: var(--rose-100); opacity: 0.55; }
-.art-mid { fill: var(--rose-50); stroke: var(--rose-100); }
-.art-front { fill: var(--surface); stroke: var(--border-strong); }
-.art-line { fill: var(--rose-300); }
-.art-line-soft { fill: var(--border); }
-.art-badge { fill: var(--accent); }
-.art-check { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.art-halo { fill: var(--accent-wash); }
+.art-back { fill: var(--accent-soft); }
+.art-front { fill: var(--surface); stroke: var(--rose-200); stroke-width: 0.35; }
+.art-dot { fill: var(--accent); }
+.art-spark { fill: var(--rose-300); }
+.art-spark-soft { opacity: 0.55; }
 
 .empty h2 {
   margin: 14px 0 6px;
