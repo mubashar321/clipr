@@ -5,7 +5,7 @@ import { validate } from "./validate.mjs";
 import { zip } from "./zip.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const EXCLUDED_DIRS = new Set(["tests", "scripts", "dist", "node_modules", "store-assets"]);
+const EXCLUDED_DIRS = new Set(["tests", "scripts", "dist", "node_modules", "store-assets", "docs"]);
 const EXCLUDED_FILES = new Set(["package.json", "package-lock.json", "eslint.config.js", "icons/icon.svg", "icons/clipboard.svg", "README.md"]);
 
 function* walk(dir) {
